@@ -80,7 +80,7 @@ The color scheme is designed based on Radix UI Colors:
 The workspace is divided into client and server folders:
 
 ```
-petv83l-icd/
+cyberdefense/
 ├── client/                     # Frontend Application
 │   ├── src/
 │   │   ├── components/         # Reusable layouts and route guards
@@ -162,58 +162,3 @@ The platform is designed around 6 core MongoDB schemas:
 - POST /api/copilot/chat - Dispatch log data & prompt inquiries to the Gemini API.
 
 ---
-
-## Installation and Setup Guide
-
-### 1. Pre-requisites
-Make sure you have Node.js (version 18 or higher) installed.
-
-### 2. Workspace Installation
-Install dependencies for all workspaces concurrently from the root directory:
-```bash
-npm run install:all
-```
-
-### 3. Environment Settings
-Create a .env file in the server/ directory:
-```bash
-cp .env.example server/.env
-```
-Open server/.env and update the parameters:
-```env
-PORT=5000
-MONGODB_URI=mongodb://127.0.0.1:27017/icd-platform
-JWT_SECRET=your_jwt_secret_here
-
-# Credentials for live feeds (Optional)
-VIRUSTOTAL_API_KEY=your_virustotal_api_key
-ABUSEIPDB_API_KEY=your_abuseipdb_api_key
-
-# Required for AI features
-GEMINI_API_KEY=your_gemini_api_key
-
-# Required for actual email dispatch of MFA OTPs (Optional)
-VITE_EMAILJS_SERVICE_ID=your_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_template_id
-VITE_EMAILJS_PUBLIC_KEY=your_public_key
-```
-
-### 4. Running the Platform
-Launch both frontend and backend concurrently:
-```bash
-npm run dev
-```
-- The client web UI will run on: http://localhost:5173/
-- The Express server API will run on: http://localhost:5000/
-
----
-
-## Seeded Corporate Logins (For Testing)
-
-For quick testing, use the corporate credentials or click the Quick-Connect buttons on the login portal:
-
-| Role Profile | Email Address | Password | Access Rights |
-| :--- | :--- | :--- | :--- |
-| **Lead Administrator** | amlandas23@lpu.in | @amlan23 | Admin SIEM audit, DevSecOps, Incident assignment, Rule edits |
-| **SOC Analyst** | socanalyst@gmail.com | Analyst@2026! | Incident management, Rule matches, Ingestion inputs, SIEM search |
-| **Security Viewer** | viewer@gmail.com | Viewer@2026! | Read-only metrics overview dashboard |
