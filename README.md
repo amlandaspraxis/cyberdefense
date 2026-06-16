@@ -1,4 +1,4 @@
-# ICD Platform: Intelligent Cyber Defense and Forensic Gateway
+# AI-Integreated Cyber Defense and Forensic Gateway
 
 [Node.js Version: >= 18.0.0](https://nodejs.org/)
 [React Version: 18.x](https://react.dev/)
