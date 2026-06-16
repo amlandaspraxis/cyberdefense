@@ -1,0 +1,443 @@
+@import "tailwindcss";
+
+/* -----------------------------------------------------------------------------
+   SYSTEM-WIDE RADIX COLOR PALETTE
+   Accent Color: #3D63DD (Royal Accent Blue)
+   Gray Color:   #8B8D98
+   Dark BG:      #111111
+   Light BG:     #FFFFFF
+   ----------------------------------------------------------------------------- */
+
+:root {
+  /* Dark Mode Palette Variables */
+  --bg-app: #111111;
+  --bg-gradient-top: #1e1e1e;
+  --bg-sidebar: #161616;
+  --bg-header: rgba(22, 22, 22, 0.85);
+  --border-color: #242424;
+  --text-main: #eeeeee;
+  --text-muted: #8b8d98;
+  --text-sub: #70727d;
+  
+  --accent-blue: #3D63DD;
+  --accent-blue-hover: #2f54d0;
+  --accent-blue-tint: rgba(61, 99, 221, 0.12);
+  --accent-blue-tint-5: rgba(61, 99, 221, 0.06);
+  --glow-accent: rgba(61, 99, 221, 0.5);
+
+  --glass-bg: rgba(24, 24, 24, 0.65);
+  --glass-border: #2e2e2e;
+  --panel-bg: #1c1c1c;
+  --panel-border: #2d2d2d;
+  --widget-bg: #262626;
+  --widget-border: #333333;
+
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+:root.light {
+  /* Light Mode Palette Variables */
+  --bg-app: #ffffff;
+  --bg-gradient-top: #f1f3f9;
+  --bg-sidebar: #f9f9fa;
+  --bg-header: rgba(255, 255, 255, 0.9);
+  --border-color: #e1e1e6;
+  --text-main: #111111;
+  --text-muted: #70727d;
+  --text-sub: #8b8d98;
+
+  --accent-blue: #3D63DD;
+  --accent-blue-hover: #2f54d0;
+  --accent-blue-tint: rgba(61, 99, 221, 0.12);
+  --accent-blue-tint-5: rgba(61, 99, 221, 0.06);
+  --glow-accent: rgba(61, 99, 221, 0.3);
+
+  --glass-bg: rgba(255, 255, 255, 0.9);
+  --glass-border: #cbd5e1;
+  --panel-bg: #f3f3f5;
+  --panel-border: #d2d2d8;
+  --widget-bg: #ececed;
+  --widget-border: #d2d2d8;
+
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  color-scheme: light;
+}
+
+/* -----------------------------------------------------------------------------
+   BASE HTML AND STYLING RULES
+   ----------------------------------------------------------------------------- */
+
+html, body {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: radial-gradient(circle at 50% 0%, var(--bg-gradient-top) 0%, var(--bg-app) 100%) !important;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-app);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-sub);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Active Alerts Pulse Animation */
+@keyframes threat-pulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.8);
+  }
+}
+
+.pulse-critical {
+  animation: threat-pulse 2s infinite;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+}
+
+/* Status Indicator Glowing Shadows */
+.glow-cyan {
+  text-shadow: 0 0 10px var(--glow-accent);
+}
+
+.glow-emerald {
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.glow-amber {
+  text-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+}
+
+.glow-rose {
+  text-shadow: 0 0 10px rgba(244, 63, 94, 0.5);
+}
+
+/* -----------------------------------------------------------------------------
+   GLOBAL PALETTE UTILITY MAPPINGS (ACCENT BLUE)
+   ----------------------------------------------------------------------------- */
+
+.text-cyan-400, .text-cyan-500 {
+  color: var(--accent-blue) !important;
+}
+
+.bg-cyan-500, .bg-cyan-600 {
+  background-color: var(--accent-blue) !important;
+}
+
+.bg-cyan-500\/10 {
+  background-color: var(--accent-blue-tint) !important;
+}
+
+.bg-cyan-500\/5 {
+  background-color: var(--accent-blue-tint-5) !important;
+}
+
+.border-cyan-400, .border-cyan-500, .border-cyan-500\/30, .border-cyan-500\/20 {
+  border-color: var(--accent-blue) !important;
+}
+
+.hover\:bg-cyan-600:hover {
+  background-color: var(--accent-blue-hover) !important;
+}
+
+.focus\:border-cyan-500:focus {
+  border-color: var(--accent-blue) !important;
+}
+
+.focus\:ring-cyan-500:focus {
+  --tw-ring-color: var(--accent-blue) !important;
+}
+
+.shadow-cyan-500\/20 {
+  box-shadow: 0 10px 15px -3px var(--accent-blue-tint) !important;
+}
+
+.hover\:border-cyan-500\/30:hover {
+  border-color: var(--accent-blue) !important;
+}
+
+.group-hover\:text-cyan-400:hover, .group:hover .group-hover\:text-cyan-400 {
+  color: var(--accent-blue) !important;
+}
+
+/* -----------------------------------------------------------------------------
+   DARK THEME COMPONENT MAPPINGS
+   ----------------------------------------------------------------------------- */
+
+html:not(.light) .bg-\[\#0b0f19\], html:not(.light) .bg-slate-950 {
+  background-color: var(--bg-app) !important;
+  color: var(--text-main) !important;
+}
+
+html:not(.light) aside, html:not(.light) .bg-\[\#0c1222\] {
+  background-color: var(--bg-sidebar) !important;
+  border-color: var(--border-color) !important;
+}
+
+html:not(.light) header, html:not(.light) .bg-\[\#0c1222\]\/80 {
+  background-color: var(--bg-header) !important;
+  border-color: var(--border-color) !important;
+}
+
+html:not(.light) .glass-panel {
+  background: var(--glass-bg) !important;
+  border-color: var(--glass-border) !important;
+}
+
+html:not(.light) .bg-\[\#0f172a\]\/55, 
+html:not(.light) .bg-\[\#0f172a\]\/50, 
+html:not(.light) .bg-\[\#0f172a\]\/60 {
+  background-color: var(--panel-bg) !important;
+  border-color: var(--panel-border) !important;
+}
+
+html:not(.light) .border-slate-800, 
+html:not(.light) .border-slate-700, 
+html:not(.light) .border-\[\#1e293b\] {
+  border-color: var(--border-color) !important;
+}
+
+html:not(.light) .bg-\[\#1e293b\] {
+  background-color: var(--widget-bg) !important;
+  border-color: var(--widget-border) !important;
+}
+
+html:not(.light) .bg-\[\#0f172a\] {
+  background-color: var(--bg-sidebar) !important;
+  border-color: var(--panel-border) !important;
+}
+
+html:not(.light) .text-slate-400 {
+  color: var(--text-muted) !important;
+}
+
+html:not(.light) .text-slate-500 {
+  color: var(--text-sub) !important;
+}
+
+/* -----------------------------------------------------------------------------
+   LIGHT THEME COMPONENT OVERRIDES
+   ----------------------------------------------------------------------------- */
+
+html.light .bg-\[\#0b0f19\], html.light .bg-slate-950 {
+  background-color: var(--bg-app) !important;
+  color: var(--text-main) !important;
+}
+
+html.light aside {
+  background-color: var(--bg-sidebar) !important;
+  border-color: var(--border-color) !important;
+}
+
+html.light aside p, html.light aside span, html.light aside button {
+  color: var(--text-main) !important;
+}
+
+html.light aside .hover\:bg-slate-800\/50:hover {
+  background-color: var(--panel-bg) !important;
+  color: var(--text-main) !important;
+}
+
+html.light aside .text-slate-400 {
+  color: var(--text-muted) !important;
+}
+
+html.light header {
+  background-color: var(--bg-header) !important;
+  border-color: var(--border-color) !important;
+}
+
+html.light header h1 {
+  color: var(--text-main) !important;
+}
+
+html.light header span {
+  color: var(--text-main) !important;
+}
+
+html.light header .bg-\[\#1e293b\] {
+  background-color: var(--widget-bg) !important;
+  color: var(--text-main) !important;
+  border-color: var(--widget-border) !important;
+}
+
+html.light header .bg-\[\#0f172a\] {
+  background-color: var(--panel-bg) !important;
+  color: var(--text-main) !important;
+  border-color: var(--widget-border) !important;
+}
+
+html.light header button {
+  background-color: var(--panel-bg) !important;
+  border-color: var(--widget-border) !important;
+  color: var(--text-muted) !important;
+}
+
+html.light header button:hover {
+  color: var(--text-main) !important;
+}
+
+html.light .glass-panel {
+  background: var(--glass-bg) !important;
+  border-color: var(--glass-border) !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+  color: var(--text-main) !important;
+}
+
+html.light .glass-panel h2, html.light .glass-panel h3, html.light .glass-panel h4, html.light .glass-panel p, html.light .glass-panel span {
+  color: var(--text-main) !important;
+}
+
+html.light .glass-panel .text-slate-400 {
+  color: var(--text-muted) !important;
+}
+
+html.light .glass-panel .text-slate-500 {
+  color: var(--text-sub) !important;
+}
+
+html.light input, html.light select, html.light textarea {
+  background-color: var(--bg-app) !important;
+  border-color: var(--glass-border) !important;
+  color: var(--text-main) !important;
+}
+
+html.light input::placeholder {
+  color: var(--text-sub) !important;
+}
+
+html.light .bg-\[\#0f172a\]\/55, 
+html.light .bg-\[\#0f172a\]\/50, 
+html.light .bg-\[\#0f172a\]\/60 {
+  background-color: var(--panel-bg) !important;
+  border-color: var(--panel-border) !important;
+}
+
+html.light .border-slate-800, 
+html.light .border-slate-700, 
+html.light .border-\[\#1e293b\] {
+  border-color: var(--border-color) !important;
+}
+
+html.light .bg-rose-950\/20 {
+  background-color: #ffe4e6 !important;
+  border-color: #fecdd3 !important;
+  color: #9f1239 !important;
+}
+
+html.light .bg-\[\#0f172a\]\/60.border-slate-800 {
+  background-color: var(--bg-app) !important;
+  border-color: var(--panel-border) !important;
+  color: var(--text-muted) !important;
+}
+
+html.light .bg-\[\#0f172a\]\/30 {
+  background-color: var(--bg-app) !important;
+}
+
+html.light .text-slate-200 {
+  color: var(--text-main) !important;
+}
+
+html.light .text-slate-300 {
+  color: var(--text-main) !important;
+}
+
+html.light .text-white {
+  color: var(--text-main) !important;
+}
+
+html.light .bg-\[\#1e293b\] {
+  background-color: var(--widget-bg) !important;
+  color: var(--text-main) !important;
+  border-color: var(--widget-border) !important;
+}
+
+html.light .bg-\[\#1e293b\]:hover {
+  background-color: var(--widget-border) !important;
+}
+
+html.light .bg-\[\#090d16\]\/80 {
+  background-color: var(--bg-app) !important;
+  border-color: var(--glass-border) !important;
+}
+
+html.light .bg-slate-900\/50 {
+  background-color: var(--panel-bg) !important;
+}
+
+html.light .bg-cyan-950\/30 {
+  background-color: var(--accent-blue-tint) !important;
+  border-color: var(--accent-blue) !important;
+}
+
+html.light tr.border-b {
+  border-color: var(--border-color) !important;
+}
+
+html.light tr.hover\:bg-slate-900\/30:hover {
+  background-color: var(--panel-bg) !important;
+}
+
+/* Light Mode contrast, readability, and border overrides */
+html.light .bg-slate-800 {
+  background-color: var(--panel-bg) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+html.light .bg-slate-900,
+html.light .bg-slate-900\/60,
+html.light .bg-slate-900\/50,
+html.light .bg-slate-900\/30 {
+  background-color: var(--panel-bg) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+html.light .bg-slate-900:hover {
+  background-color: var(--widget-bg) !important;
+}
+
+html.light .bg-black\/40 {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+
+html.light .bg-\[\#0f172a\]\/45 {
+  background-color: var(--panel-bg) !important;
+  border-color: var(--border-color) !important;
+}
+
+html.light .divide-slate-850 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--border-color) !important;
+}
+
+html.light .border-slate-850,
+html.light .border-slate-850\/60 {
+  border-color: var(--border-color) !important;
+}
